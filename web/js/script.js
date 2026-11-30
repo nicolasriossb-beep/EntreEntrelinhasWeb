@@ -288,4 +288,78 @@ function inicializarCarrosselPaginas() {
 document.addEventListener("DOMContentLoaded", function () {
     carregarAvatarSalvo();
     inicializarCarrosselPaginas();
+    inicializarAcoesPerfil();
 });
+
+
+/* MODAIS DA SIDEBAR DE PERFIL */
+function abrirModalPerfil(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add("aberto");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function fecharModalPerfil(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.remove("aberto");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+function inicializarAcoesPerfil() {
+    const linkSair = document.getElementById("sair");
+    const linkExcluir = document.getElementById("excluir-conta");
+    const linkSenha = document.getElementById("alterar-senha");
+    const botaoConfirmarSair = document.getElementById("confirmarSair");
+
+    linkSair?.addEventListener("click", function(event) {
+        event.preventDefault();
+        abrirModalPerfil("modalSair");
+    });
+
+    botaoConfirmarSair?.addEventListener("click", function() {
+        // Mantém o destino já definido no link original de saída.
+        if (linkSair?.href) window.location.href = linkSair.href;
+    });
+
+    linkExcluir?.addEventListener("click", function(event) {
+        event.preventDefault();
+        abrirModalPerfil("modalExcluirConta");
+    });
+
+    linkSenha?.addEventListener("click", function(event) {
+        event.preventDefault();
+        abrirModalPerfil("modalAlterarSenha");
+        document.getElementById("novaSenha")?.focus();
+    });
+
+    // O botão "Sim" de excluir e o botão "Alterar" permanecem sem ação,
+    // aguardando a futura integração com o back-end.
+
+    document.querySelectorAll(".perfil-modal-overlay").forEach(function(modal) {
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                fecharModalPerfil(modal.id);
+            }
+        });
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".perfil-modal-overlay.aberto").forEach(function(modal) {
+                fecharModalPerfil(modal.id);
+            });
+            fecharCarrossel();
+        }
+    });
+
+    // Fecha a sidebar ao clicar em qualquer área externa a ela.
+    document.addEventListener("pointerdown", function(event) {
+        const sidebar = document.getElementById("sidebar");
+        const avatarTopo = document.getElementById("imagem-perfil");
+        if (!sidebar?.classList.contains("aberta")) return;
+        if (sidebar.contains(event.target) || avatarTopo?.contains(event.target)) return;
+        fecharSidebar();
+    });
+}

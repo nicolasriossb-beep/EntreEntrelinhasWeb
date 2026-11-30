@@ -88,7 +88,7 @@
 
         <div class="acoes">
             <button type="submit">💾 Salvar</button>
-            <a class="botao-secundario"
+            <a class="botao-secundario botao excluir"
                href="<%=editando
                    ? ctx + "/VisualizarCapituloServlet?projetoId=" + projetoId
                        + "&capituloId=" + c.getId()

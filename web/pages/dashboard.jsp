@@ -83,6 +83,43 @@
             </div>
         </div>
 
+        <!-- Aviso de confirmação para sair -->
+        <div class="perfil-modal-overlay" id="modalSair" aria-hidden="true">
+            <section class="perfil-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalSair">
+                <h2 id="tituloModalSair">Sair da conta?</h2>
+                <p>Tem certeza de que deseja sair da sua conta?</p>
+                <div class="perfil-modal-acoes">
+                    <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalSair')">Cancelar</button>
+                    <button type="button" class="modal-confirmar" id="confirmarSair">Sim</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Aviso de confirmação para excluir conta; ação ainda não conectada ao back-end -->
+        <div class="perfil-modal-overlay" id="modalExcluirConta" aria-hidden="true">
+            <section class="perfil-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalExcluir">
+                <h2 id="tituloModalExcluir">Excluir conta?</h2>
+                <p>Tem certeza de que deseja excluir sua conta? Essa ação não poderá ser desfeita.</p>
+                <div class="perfil-modal-acoes">
+                    <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalExcluirConta')">Cancelar</button>
+                    <button type="button" class="modal-confirmar" id="confirmarExcluirConta">Sim</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Alteração de senha apenas visual; integração será adicionada posteriormente -->
+        <div class="perfil-modal-overlay" id="modalAlterarSenha" aria-hidden="true">
+            <section class="perfil-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalSenha">
+                <h2 id="tituloModalSenha">Alterar senha</h2>
+                <label for="novaSenha">Digite sua nova senha</label>
+                <input type="password" id="novaSenha" placeholder="Nova senha" autocomplete="new-password">
+                <div class="perfil-modal-acoes">
+                    <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalAlterarSenha')">Cancelar</button>
+                    <button type="button" class="modal-confirmar" id="confirmarAlterarSenha">Alterar</button>
+                </div>
+            </section>
+        </div>
+
         <!-- Cabeçario -->
         <header>
 

@@ -297,3 +297,26 @@ main.leitura .acoes .botao.excluir:hover {
         width: 100%;
     }
 }
+
+
+.acoes .botao.excluir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #eee5db;
+    color: #8d4c4c;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.acoes .botao.excluir:hover {
+    background: #e4d3c5;
+    transform: translateY(-1px);
+}
