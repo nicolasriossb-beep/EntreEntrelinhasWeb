@@ -124,7 +124,7 @@ public class UsuarioDAO {
 
         return usuario;
     }
-    
+
     public void atualizarAvatar(int usuarioId, String avatar)
             throws SQLException {
 
@@ -164,5 +164,42 @@ public class UsuarioDAO {
         conn.close();
 
         return existe;
+    }
+
+    public static boolean atualizarSenha(Usuario usuario, String novaSenha) throws SQLException {
+        Connection conn = Conexao.conectar();
+
+        String sql = """
+            UPDATE usuarios 
+            SET usu_str_senha = ?
+            WHERE usu_int_id = ?;
+            """;
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, novaSenha);
+        ps.setInt(2, usuario.getId());
+
+        boolean atualizou = ps.executeUpdate() > 0;
+        if (atualizou) {
+            usuario.setSenha(novaSenha);
+        }
+
+        ps.close();
+        conn.close();
+
+        return atualizou;
+    }
+
+    public static void excluirConta(int usuarioId) throws SQLException{
+        Connection conn = Conexao.conectar();
+        String sql = """
+            SELECT excluir_usuario(?);
+        """;
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, usuarioId);
+
+        ps.execute();
+
+        ps.close();
+        conn.close();
     }
 }

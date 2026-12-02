@@ -95,28 +95,33 @@
             </section>
         </div>
 
-        <!-- Aviso de confirmação para excluir conta; ação ainda não conectada ao back-end -->
+        <!-- Aviso de confirmação para excluir conta -->
         <div class="perfil-modal-overlay" id="modalExcluirConta" aria-hidden="true">
             <section class="perfil-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalExcluir">
                 <h2 id="tituloModalExcluir">Excluir conta?</h2>
                 <p>Tem certeza de que deseja excluir sua conta? Essa ação não poderá ser desfeita.</p>
-                <div class="perfil-modal-acoes">
-                    <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalExcluirConta')">Cancelar</button>
-                    <button type="button" class="modal-confirmar" id="confirmarExcluirConta">Sim</button>
-                </div>
+                <form action="${pageContext.request.contextPath}/ExcluirContaServlet" method="post">
+                    <div class="perfil-modal-acoes">
+                        <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalExcluirConta')">Cancelar</button>
+                        <button type="submit" class="modal-confirmar" id="confirmarExcluirConta">Sim</button>
+                    </div>
+                </form>
             </section>
         </div>
 
-        <!-- Alteração de senha apenas visual; integração será adicionada posteriormente -->
+        <!-- Alteração de senha-->
         <div class="perfil-modal-overlay" id="modalAlterarSenha" aria-hidden="true">
             <section class="perfil-modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalSenha">
                 <h2 id="tituloModalSenha">Alterar senha</h2>
-                <label for="novaSenha">Digite sua nova senha</label>
-                <input type="password" id="novaSenha" placeholder="Nova senha" autocomplete="new-password">
-                <div class="perfil-modal-acoes">
-                    <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalAlterarSenha')">Cancelar</button>
-                    <button type="button" class="modal-confirmar" id="confirmarAlterarSenha">Alterar</button>
-                </div>
+
+                <form action="${pageContext.request.contextPath}/AlterarSenhaServlet" method="post">
+                    <label for="novaSenha">Digite sua nova senha</label>
+                    <input type="password" id="novaSenha" name="novaSenha" placeholder="Nova senha" autocomplete="new-password">
+                    <div class="perfil-modal-acoes">
+                        <button type="button" class="modal-cancelar" onclick="fecharModalPerfil('modalAlterarSenha')">Cancelar</button>
+                        <button type="submit" class="modal-confirmar" id="confirmarAlterarSenha">Alterar</button>
+                    </div>
+                </form>
             </section>
         </div>
 
