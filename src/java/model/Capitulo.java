@@ -23,6 +23,7 @@ public class Capitulo {
     private LocalDateTime dataUltimaEdicao;
     private int projetoId;
     private boolean publico;
+    private int qtdCurtidas;
 
     public Capitulo() {
     }
@@ -119,5 +120,13 @@ public class Capitulo {
 
     public void setPublico(boolean publico) {
         this.publico = publico;
+    }
+
+    public int getQtdCurtidas() {
+        return qtdCurtidas;
+    }
+
+    public void setQtdCurtidas(int qtdCurtidas) {
+        this.qtdCurtidas = qtdCurtidas;
     }
 }

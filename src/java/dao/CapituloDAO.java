@@ -198,6 +198,7 @@ public class CapituloDAO {
 
         c.setProjetoId(rs.getInt("pro_int_id"));
         c.setPublico(rs.getBoolean("cap_bool_publico"));
+        c.setQtdCurtidas(rs.getInt("cap_int_qtd_curtidas"));
 
         return c;
     }

@@ -6,6 +6,7 @@ package controller;
 
 import dao.CapituloDAO;
 import dao.ProjetoDAO;
+import dao.CurtidaDAO;
 import java.io.IOException;
 import model.Capitulo;
 import model.Projeto;
@@ -15,6 +16,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.util.List;
 
 @WebServlet("/LerCapituloServlet")
 public class LerCapituloServlet extends HttpServlet {
@@ -53,6 +55,13 @@ public class LerCapituloServlet extends HttpServlet {
 
             request.setAttribute("capitulo", capitulo);
             request.setAttribute("projeto", projeto);
+
+            int usuarioId = usuario.getId();
+            boolean curtiu = CurtidaDAO.curtiu(usuarioId, capituloId);
+            request.setAttribute("curtiu", curtiu);
+
+            List<String> nomesUsuariosQueCurtiram = CurtidaDAO.listarNomesPorCapitulo(capituloId);
+            request.setAttribute("nomesUsuariosQueCurtiram", nomesUsuariosQueCurtiram);
 
             request.getRequestDispatcher(
                     "/pages/leitura-capitulo.jsp")
