@@ -143,4 +143,26 @@ public class UsuarioDAO {
         }
     }
 
+    public static boolean emailExiste(String email) throws SQLException {
+        Connection conn = Conexao.conectar();
+
+        String sql = """
+            select exists (select 1 from usuarios where usu_str_email=?);
+            """;
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, email);
+
+
+        boolean existe = false;
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            existe = rs.getBoolean("exists");
+        }
+
+        rs.close();
+        ps.close();
+        conn.close();
+
+        return existe;
+    }
 }

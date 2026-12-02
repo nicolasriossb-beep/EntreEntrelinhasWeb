@@ -264,8 +264,7 @@
      * ------------------------------------------------------------------ */
     function injetarEstiloInterno(doc, tipo) {
         if (!doc || doc.getElementById("estiloLivroIframe")) return;
-        // Títulos já aparecem na página esquerda: evitamos repeti-los na direita.
-        let ocultar = ".voltar { display: none !important; }";
+        let ocultar = ""
         if (tipo === "login") ocultar += " .logo, h1, .subtitulo { display: none !important; }";
         if (tipo === "cadastro") ocultar += " .titulo { display: none !important; }";
         const estilo = doc.createElement("style");

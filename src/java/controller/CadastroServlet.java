@@ -16,6 +16,7 @@ import model.Usuario;
 import util.Config;
 import util.Resend;
 import java.net.http.HttpResponse;
+import dao.UsuarioDAO;
 
 /**
  *
@@ -28,6 +29,12 @@ public class CadastroServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         try {
+            String email = request.getParameter("email");
+            if (UsuarioDAO.emailExiste(email)) {
+                response.sendRedirect("pages/cadastro-email-invalido.html");
+                return;
+            }
+
             HttpSession sessao = request.getSession();
 
             String codigoConfirmacao = gerarCodigoConfirmacao();
@@ -36,11 +43,10 @@ public class CadastroServlet extends HttpServlet {
             Usuario usuarioTemp = new Usuario();
             usuarioTemp.setNomeUsuario(request.getParameter("nomeUsuario"));
             usuarioTemp.setNomeCompleto(request.getParameter("nomeCompleto"));
-            usuarioTemp.setEmail(request.getParameter("email"));
+            usuarioTemp.setEmail(email);
             usuarioTemp.setSenha(request.getParameter("senha"));
             sessao.setAttribute("usuarioTemp", usuarioTemp);
 
-            String email = usuarioTemp.getEmail();
             String nome = usuarioTemp.getNomeCompleto();
             String corpoEmail = """
                 {
