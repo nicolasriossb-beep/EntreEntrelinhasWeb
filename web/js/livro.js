@@ -265,8 +265,6 @@
     function injetarEstiloInterno(doc, tipo) {
         if (!doc || doc.getElementById("estiloLivroIframe")) return;
         let ocultar = ""
-        if (tipo === "login") ocultar += " .logo, h1, .subtitulo { display: none !important; }";
-        if (tipo === "cadastro") ocultar += " .titulo { display: none !important; }";
         const estilo = doc.createElement("style");
         estilo.id = "estiloLivroIframe";
         estilo.textContent = `

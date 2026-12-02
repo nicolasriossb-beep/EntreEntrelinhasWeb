@@ -195,7 +195,7 @@ button { font: inherit; }
 
 /* ---------- Livro (canvas com os quadros dos GIFs) ---------- */
 .livro {
-    position: relative;
+    /* position: relative; */
     width: min( min(1120px, 94vw), calc((100vh - 115px) * 1.1667));
     aspect-ratio: 1120 / 960;
     transform-origin: center center;

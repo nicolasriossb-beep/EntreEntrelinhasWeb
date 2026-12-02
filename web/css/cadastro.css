@@ -145,10 +145,17 @@ body {
     color: #493522;
     background: transparent;
     font-family: "Kalam", "Segoe Print", "Bradley Hand", cursive;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+    padding:30px;
 }
 .login-container, .container { width: 100%; min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: stretch; text-align: center; }
 .login-container { max-width: 420px; margin: 0 auto; }
-.logo { display: none; }
+/* .logo { display: none; } */
 h1, .titulo h1 {
     margin: 0 0 8px;
     color: #654324;
@@ -156,8 +163,7 @@ h1, .titulo h1 {
 }
 h2 { color: #704a2a; font: italic 1.05rem "IM Fell English", Georgia, serif; }
 .subtitulo, .descricao {
-    margin: 0 auto 13px;
-    max-width: 360px;
+    margin-top: 18px;
     color: #756047;
     font-size: clamp(.75rem, 1.1vw, .95rem);
     line-height: 1.35;
@@ -210,7 +216,7 @@ a:hover { color: #4c2e18; text-decoration: underline; }
 .login { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 8px; font-size: .75rem; }
 .login p { margin: 0; color: #806c53; }
 .login a { font-weight: bold; }
-.frase { display: none; }
+/* .frase { display: none; } */
 #codigo { width: 150px !important; margin: 5px auto 0 !important; padding: 6px !important; font-size: 1.7rem !important; letter-spacing: 8px !important; text-align: center !important; }
 @media (max-height: 520px) {
     body { padding: 3px; }
