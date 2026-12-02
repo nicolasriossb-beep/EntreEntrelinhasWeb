@@ -17,6 +17,142 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Dashboard - EntreEntrelinhas</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/dashboard.css">
+<style>
+.mural-toolbar {
+    --filtro-bg: #ffffff;
+    --filtro-borda: #e2e8f0;
+    --filtro-texto: #1e293b;
+    --filtro-label: #475569;
+    --filtro-placeholder: #94a3b8;
+    --filtro-accent: #6366f1; /* Ajuste para a cor principal do seu site */
+    --filtro-accent-ring: rgba(99, 102, 241, 0.16);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    margin: 1.5rem 0 2rem;
+    background-color: var(--filtro-bg);
+    border: 1px solid var(--filtro-borda);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo-busca {
+    flex: 2 1 260px;
+}
+
+.campo-tipo {
+    flex: 1 1 200px;
+}
+
+.campo-filtro label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--filtro-label);
+    letter-spacing: 0.01em;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.85rem;
+    font-size: 0.9rem;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 42px;
+    padding: 0 0.9rem 0 2.4rem;
+    font-size: 0.9375rem;
+    color: var(--filtro-texto);
+    background-color: #f8fafc;
+    border: 1px solid var(--filtro-borda);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--filtro-placeholder);
+}
+
+.input-wrapper input:hover {
+    border-color: #cbd5e1;
+    background-color: #ffffff;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--filtro-accent);
+    box-shadow: 0 0 0 3px var(--filtro-accent-ring);
+}
+
+.acoes-filtro {
+    display: flex;
+    align-items: center;
+}
+
+.btn-limpar {
+    height: 42px;
+    padding: 0 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--filtro-label);
+    background-color: transparent;
+    border: 1px solid var(--filtro-borda);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-limpar:hover {
+    background-color: #f1f5f9;
+    color: var(--filtro-texto);
+    border-color: #cbd5e1;
+}
+
+.btn-limpar:active {
+    transform: translateY(1px);
+}
+
+.vazio {
+    --vazio-bg: #f8fafc;
+    --vazio-borda: #cbd5e1;
+    --vazio-texto: #475569;
+
+    margin: 1.5rem 0 0;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--vazio-texto);
+    background-color: var(--vazio-bg);
+    border: 1px dashed var(--vazio-borda);
+    border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+    .acoes-filtro,
+    .btn-limpar {
+        width: 100%;
+    }
+}
+</style>
     </head>
 
     <body data-contexto-app="${pageContext.request.contextPath}" data-avatar-salvo="${usuario.avatar != null ? usuario.avatar : ''}">
@@ -255,6 +391,40 @@
                                 Compartilhe suas histórias com a comunidade e dê vida às suas ideias.
                             </p>
 
+                            <div class="mural-toolbar" role="search" aria-label="Filtrar projetos da comunidade">
+                                <div class="campo-filtro campo-busca">
+                                    <label for="filtroNome">Nome do projeto</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon" aria-hidden="true">🔍</span>
+                                        <input
+                                            type="text"
+                                            id="filtroNome"
+                                            placeholder="Buscar pelo título da história..."
+                                            autocomplete="off"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="campo-filtro campo-tipo">
+                                    <label for="filtroTipo">Tipo do projeto</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon" aria-hidden="true">🏷️</span>
+                                        <input
+                                            type="text"
+                                            id="filtroTipo"
+                                            placeholder="Ex.: Fantasia, Drama, Aventura"
+                                            autocomplete="off"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="acoes-filtro">
+                                    <button type="button" id="btnLimparFiltro" class="btn-limpar" title="Limpar filtros">
+                                        Limpar
+                                    </button>
+                                </div>
+                            </div>
+
                             <div class="historias">
 
                                 <%
@@ -266,7 +436,11 @@
                                         for (Projeto projeto : projetos) {
                                 %>
 
-                                <article class="historia">
+                                <article 
+                                    class="historia"
+                                    data-nome="<%= projeto.getNome() == null ? "" : projeto.getNome().replace("\"", "&quot;") %>"
+                                    data-tipo="<%= projeto.getTipo() == null ? "" : projeto.getTipo().replace("\"", "&quot;") %>"
+                                >
                                     <h3><%= projeto.getNome() %></h3>
                                     <p class="previa">
                                         <%= projeto.getDescricao() == null || projeto.getDescricao().isEmpty()
@@ -283,6 +457,10 @@
                                         }
                                     }
                                 %>
+
+                                <p class="vazio" id="mensagemSemResultados" hidden>
+                                    Nenhum projeto encontrado com os filtros informados.
+                                </p>
 
                                 <!--
                                 <article class="historia">
@@ -343,5 +521,79 @@
         </main>
 
         <script src="${pageContext.request.contextPath}/js/script.js" defer></script>
+<script>
+    (() => {
+        const inputNome = document.getElementById("filtroNome");
+        const inputTipo = document.getElementById("filtroTipo");
+        const btnLimpar = document.getElementById("btnLimparFiltro");
+        const cards = Array.from(document.querySelectorAll(".historias .historia"));
+        const msgVazio = document.getElementById("mensagemSemResultados");
+
+        if (!inputNome || !inputTipo || !btnLimpar) return;
+
+        function normalizarTexto(valor) {
+            return (valor || "")
+                .toString()
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function atualizarBotaoLimpar(temFiltro) {
+            btnLimpar.disabled = !temFiltro;
+            btnLimpar.style.opacity = temFiltro ? "1" : "0.45";
+            btnLimpar.style.cursor = temFiltro ? "pointer" : "default";
+        }
+
+        function filtrarProjetos() {
+            const termoNome = normalizarTexto(inputNome.value);
+            const termoTipo = normalizarTexto(inputTipo.value);
+            const temFiltro = Boolean(termoNome || termoTipo);
+
+            let totalVisiveis = 0;
+
+            cards.forEach((card) => {
+                const nomeCard = normalizarTexto(card.dataset.nome);
+                const tipoCard = normalizarTexto(card.dataset.tipo);
+
+                const correspondeNome = !termoNome || nomeCard.includes(termoNome);
+                const correspondeTipo = !termoTipo || tipoCard.includes(termoTipo);
+                const visivel = correspondeNome && correspondeTipo;
+
+                card.hidden = !visivel;
+                if (visivel) totalVisiveis++;
+            });
+
+            if (msgVazio) {
+                msgVazio.hidden = totalVisiveis > 0;
+            }
+
+            atualizarBotaoLimpar(temFiltro);
+        }
+
+        function limparFiltros() {
+            inputNome.value = "";
+            inputTipo.value = "";
+            filtrarProjetos();
+            inputNome.focus();
+        }
+
+        inputNome.addEventListener("input", filtrarProjetos);
+        inputTipo.addEventListener("input", filtrarProjetos);
+
+        [inputNome, inputTipo].forEach((campo) => {
+            campo.addEventListener("keydown", (evento) => {
+                if (evento.key === "Escape") {
+                    limparFiltros();
+                }
+            });
+        });
+
+        btnLimpar.addEventListener("click", limparFiltros);
+
+        filtrarProjetos();
+    })();
+</script>
     </body>
 </html>
