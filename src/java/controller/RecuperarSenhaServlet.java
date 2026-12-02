@@ -12,6 +12,7 @@ import java.net.http.*;
 import dao.UsuarioDAO;
 import model.Usuario;
 import util.Config;
+import util.Resend;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,7 +33,21 @@ public class RecuperarSenhaServlet extends HttpServlet {
             Usuario usuario = UsuarioDAO.buscarUsuario(email);
 
             if (usuario != null) {
-                HttpResponse<String> httpRequest = enviarEmail(email, usuario);
+                String nome = usuario.getNomeCompleto();
+                String senha = usuario.getSenha();
+                String corpoEmail = """
+                    {
+                        "to": "%s",
+                        "template": {
+                            "id": "esqueci-minha-senha",
+                            "variables": {
+                                "nome": "%s",
+                                "senha": "%s"
+                            }
+                        }
+                    }
+                    """.formatted(email, nome, senha);
+                HttpResponse<String> httpRequest = Resend.enviarEmail(corpoEmail);
                 if (httpRequest.statusCode() == 200) {
                     String pagina = "/pages/esqueci-minha-senha-sucesso.html";
                     response.sendRedirect(request.getContextPath() + pagina);
@@ -51,53 +66,4 @@ public class RecuperarSenhaServlet extends HttpServlet {
         }
 
     }
-
-    public static HttpResponse<String> enviarEmail(String to, Usuario usuario) throws Exception {
-        String apiKey = Config.get("resend_api_key");
-        String urlString = "https://api.resend.com/emails";
-
-        // Corpo do e-mail em formato JSON
-        String nome = usuario.getNomeCompleto();
-        String senha = usuario.getSenha();
-        String jsonInputString = """
-            {
-                "to": "%s",
-                "template": {
-                    "id": "esqueci-minha-senha",
-                    "variables": {
-                        "nome": "%s",
-                        "senha": "%s"
-                    }
-                }
-            }
-            """.formatted(to, nome, senha);
-
-        HttpResponse<String> out = null;
-        try {
-            // Cria o cliente HTTP
-            HttpClient client = HttpClient.newHttpClient();
-
-            // Monta a requisição POST
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(urlString))
-                    .header("Authorization", "Bearer " + apiKey)
-                    .header("Content-Type", "application/json; utf-8")
-                    .header("Accept", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonInputString))
-                    .build();
-
-            // Envia a requisição e aguarda a resposta
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-            // Exibe o resultado
-            System.out.println("Código de Resposta HTTP: " + response.statusCode());
-            System.out.println("Corpo da Resposta da API: " + response.body());
-
-            out = response;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return out;
-    }
-
 }
