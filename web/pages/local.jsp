@@ -17,7 +17,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title><%=editando ? "Editar Local" : "Novo Local"%></title>
+        <title><%=editando ? "Editar Local" : "Novo Local"%> - EntreEntrelinhas</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="<%=ctx%>/css/local.css">

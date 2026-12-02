@@ -17,7 +17,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%=HtmlUtil.escapar(c.getTitulo())%> | EntreEntrelinhas</title>
+    <title><%=HtmlUtil.escapar(c.getTitulo())%> - EntreEntrelinhas</title>
     <link rel="stylesheet" href="<%=ctx%>/css/capitulo.css">
     <link rel="stylesheet" href="<%=ctx%>/css/leitor.css">
 </head>

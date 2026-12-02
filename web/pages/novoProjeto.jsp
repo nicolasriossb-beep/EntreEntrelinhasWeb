@@ -31,7 +31,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title><%= titulo %></title>
+        <title><%= titulo %> - EntreEntrelinhas</title>
 
         <link rel="stylesheet"
               href="${pageContext.request.contextPath}/css/novoProjeto.css">

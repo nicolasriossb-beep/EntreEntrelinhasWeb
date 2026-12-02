@@ -20,7 +20,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leitura - <%= projeto.getNome() %>| EntreEntrelinhas</title>
+    <title>Leitura - <%= projeto.getNome() %> - EntreEntrelinhas</title>
     <link rel="stylesheet" href="<%=ctx%>/css/scriptorium.css">
 </head>
 <body>

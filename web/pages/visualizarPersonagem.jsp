@@ -44,7 +44,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Personagem | EntreEntrelinhas</title>
+    <title>Personagem - EntreEntrelinhas</title>
 
     <link rel="stylesheet" href="<%=ctx%>/css/personagem.css">
 </head>

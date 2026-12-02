@@ -18,7 +18,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Minha Biblioteca</title>
+    <title>Minha Biblioteca - EntreEntrelinhas</title>
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/biblioteca.css">

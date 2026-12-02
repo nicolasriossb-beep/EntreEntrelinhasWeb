@@ -20,7 +20,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title><%=HtmlUtil.escapar(nota.getTitulo())%></title>
+        <title><%=HtmlUtil.escapar(nota.getTitulo())%> - EntreEntrelinhas</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="<%=ctx%>/css/nota.css">

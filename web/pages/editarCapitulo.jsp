@@ -21,7 +21,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%=editando ? "Editar capítulo" : "Novo capítulo"%> | EntreEntrelinhas</title>
+    <title><%=editando ? "Editar capítulo" : "Novo capítulo"%> - EntreEntrelinhas</title>
     <link rel="stylesheet" href="<%=ctx%>/css/capitulo.css">
     <link rel="stylesheet" href="<%=ctx%>/css/editor.css">
 </head>
