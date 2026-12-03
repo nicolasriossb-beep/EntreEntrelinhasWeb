@@ -24,7 +24,7 @@ public class LocalServlet extends HttpServlet {
 
         if (usuario == null) {
             response.sendRedirect(request.getContextPath()
-                    + "/pages/login.jsp");
+                    + "/pages/logins.html");
             return;
         }
 

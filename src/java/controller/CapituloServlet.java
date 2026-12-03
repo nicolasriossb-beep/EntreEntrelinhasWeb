@@ -27,7 +27,7 @@ public class CapituloServlet extends HttpServlet {
 
         if (usuario == null) {
             response.sendRedirect(request.getContextPath()
-                    + "/pages/login.jsp");
+                    + "/pages/logins.html");
             return;
         }
 

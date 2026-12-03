@@ -25,7 +25,7 @@ public class NotaServlet extends HttpServlet {
                 : (Usuario) session.getAttribute("usuario");
 
         if (usuario == null) {
-            response.sendRedirect(request.getContextPath() + "/pages/login.jsp");
+            response.sendRedirect(request.getContextPath() + "/pages/logins.html");
             return;
         }
 
