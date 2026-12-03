@@ -60,7 +60,7 @@ public class CriarProjetoServlet extends HttpServlet {
 
             response.sendRedirect(
                     request.getContextPath()
-                    + "/DashboardServlet"
+                    + "/BibliotecaServlet"
             );
 
         } catch (Exception e) {

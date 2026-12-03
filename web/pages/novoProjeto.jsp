@@ -42,8 +42,8 @@
         <header>
             <h1><%= titulo %></h1>
 
-            <a href="${pageContext.request.contextPath}/DashboardServlet">
-                ← Voltar
+            <a href="${pageContext.request.contextPath}/BibliotecaServlet">
+                ← Biblioteca
             </a>
         </header>
 
@@ -104,7 +104,7 @@
                 <div class="acoes">
 
                     <a
-                        href="${pageContext.request.contextPath}/DashboardServlet"
+                        href="${pageContext.request.contextPath}/BibliotecaServlet"
                         class="cancelar">
                         Cancelar
                     </a>
