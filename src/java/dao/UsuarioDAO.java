@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
+import java.sql.Statement;
 
 import model.Usuario;
 import util.Conexao;
@@ -18,6 +19,8 @@ import util.Conexao;
 public class UsuarioDAO {
     public void cadastrar(Usuario usuario) throws SQLException {
 
+        Connection conn = Conexao.conectar();
+
         String sql = """
             INSERT INTO usuarios
             (USU_STR_NOMEUSUARIO,
@@ -28,18 +31,23 @@ public class UsuarioDAO {
             VALUES (?, ?, ?, ?, ?)
             """;
 
-        Connection conn = Conexao.conectar();
-
-        PreparedStatement stmt = conn.prepareStatement(sql);
+        PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
         stmt.setString(1, usuario.getNomeUsuario());
         stmt.setString(2, usuario.getNomeCompleto());
         stmt.setString(3, usuario.getEmail());
         stmt.setString(4, usuario.getSenha());
-
         stmt.setObject(5, usuario.getDataCadastro());
 
-        stmt.execute();
+        int linhasAfetadas = stmt.executeUpdate();
+
+        if (linhasAfetadas > 0) {
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    usuario.setId(rs.getInt("USU_INT_ID"));
+                }
+            }
+        }
 
         stmt.close();
         conn.close();
