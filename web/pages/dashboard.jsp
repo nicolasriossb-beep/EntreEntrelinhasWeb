@@ -357,7 +357,7 @@
                                 Sua opinião é muito importante para nós.
                             </p>
 
-                            <a href="#">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScHta-ZijKlCU9bVbe0vvlrWLWd1dJVmsW-LX09X9ijzAreVA/viewform?usp=publish-editor">
                                 Avaliar Projeto
                             </a>
 
